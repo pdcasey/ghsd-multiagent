@@ -1,0 +1,87 @@
+<mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="900" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title_101" value="ghsd-multiagent repo layout" style="text;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Inter,Helvetica,Arial;fontSize=18;fontColor=#1A237E;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="30" y="10" width="950" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="sub_102" value="Two Databricks App bundles plus a Genie agent definition and a test script" style="text;html=1;align=left;verticalAlign=top;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#78909C;fontStyle=2;" vertex="1" parent="1">
+      <mxGeometry x="30" y="40" width="950" height="18" as="geometry"/>
+    </mxCell>
+    <mxCell id="103" value="&lt;b&gt;ghsd-multiagent/&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;README.md  ·  TESTING.md  ·  .gitignore&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#455A64;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="250" y="80" width="480" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="c_104" value="orchestrator/  (App bundle)" style="swimlane;html=1;startSize=32;fillColor=#F0FAF0;strokeColor=#2E7D32;strokeWidth=2;fontStyle=1;fontSize=14;fontFamily=Inter,Helvetica,Arial;fontColor=#1B5E20;rounded=1;arcSize=8;swimlaneLine=0;shadow=0;" vertex="1" parent="1">
+      <mxGeometry x="30" y="190" width="300" height="360" as="geometry"/>
+    </mxCell>
+    <mxCell id="105" value="&lt;b&gt;databricks.yml&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;app resource, permissions, variables, dev/prod targets&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#1B5E20;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_104">
+      <mxGeometry x="12" y="42" width="276" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="106" value="&lt;b&gt;agent_server/agent.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;sub-agents, web grounding tool, routing prompt&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#1B5E20;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_104">
+      <mxGeometry x="12" y="104" width="276" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="107" value="&lt;b&gt;agent_server/start_server.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;MLflow AgentServer (Responses API)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#1B5E20;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_104">
+      <mxGeometry x="12" y="166" width="276" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="108" value="&lt;b&gt;scripts/start_app.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;runs backend + chat UI (start-app)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#1B5E20;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_104">
+      <mxGeometry x="12" y="228" width="276" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="109" value="&lt;b&gt;pyproject.toml&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;Python deps (uv)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#1B5E20;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_104">
+      <mxGeometry x="12" y="290" width="276" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="c_110" value="outbreak-agent/  (App bundle)" style="swimlane;html=1;startSize=32;fillColor=#FFF8F0;strokeColor=#EF6C00;strokeWidth=2;fontStyle=1;fontSize=14;fontFamily=Inter,Helvetica,Arial;fontColor=#BF360C;rounded=1;arcSize=8;swimlaneLine=0;shadow=0;" vertex="1" parent="1">
+      <mxGeometry x="30" y="575" width="300" height="174" as="geometry"/>
+    </mxCell>
+    <mxCell id="111" value="&lt;b&gt;databricks.yml&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;app resource, experiment variable&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_110">
+      <mxGeometry x="12" y="42" width="276" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="112" value="&lt;b&gt;agent_server/agent.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;custom agent + get_outbreak_notes tool&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_110">
+      <mxGeometry x="12" y="104" width="276" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="c_113" value="genie/" style="swimlane;html=1;startSize=32;fillColor=#FFFCF0;strokeColor=#F9A825;strokeWidth=2;fontStyle=1;fontSize=14;fontFamily=Inter,Helvetica,Arial;fontColor=#E65100;rounded=1;arcSize=8;swimlaneLine=0;shadow=0;" vertex="1" parent="1">
+      <mxGeometry x="355" y="190" width="290" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="114" value="&lt;b&gt;space.json&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;Genie agent tables + instructions&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#F57F17;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_113">
+      <mxGeometry x="12" y="42" width="266" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="c_115" value="scripts/" style="swimlane;html=1;startSize=32;fillColor=#F0F0FF;strokeColor=#3F51B5;strokeWidth=2;fontStyle=1;fontSize=14;fontFamily=Inter,Helvetica,Arial;fontColor=#1A237E;rounded=1;arcSize=8;swimlaneLine=0;shadow=0;" vertex="1" parent="1">
+      <mxGeometry x="355" y="327" width="290" height="112" as="geometry"/>
+    </mxCell>
+    <mxCell id="116" value="&lt;b&gt;query_agent.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;test harness for any agent URL&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#283593;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_115">
+      <mxGeometry x="12" y="42" width="266" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="c_117" value="docs/" style="swimlane;html=1;startSize=32;fillColor=#F5F0FA;strokeColor=#7B1FA2;strokeWidth=2;fontStyle=1;fontSize=14;fontFamily=Inter,Helvetica,Arial;fontColor=#4A148C;rounded=1;arcSize=8;swimlaneLine=0;shadow=0;" vertex="1" parent="1">
+      <mxGeometry x="670" y="190" width="300" height="236" as="geometry"/>
+    </mxCell>
+    <mxCell id="118" value="&lt;b&gt;TESTING-frm.md&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;FedRAMP Moderate test + Supervisor findings&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#6A1B9A;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_117">
+      <mxGeometry x="12" y="42" width="276" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="119" value="&lt;b&gt;ghsd_multiagent.png / .svg / .d2&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;Supervisor vs code orchestrator options&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#6A1B9A;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_117">
+      <mxGeometry x="12" y="104" width="276" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="120" value="&lt;b&gt;diagrams/&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px'&gt;architecture + repo layout (.drawio, .png)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#6A1B9A;strokeWidth=1.5;fontFamily=Inter,Helvetica,Arial;fontSize=11;fontColor=#212121;shadow=0;verticalAlign=middle;" vertex="1" parent="c_117">
+      <mxGeometry x="12" y="166" width="276" height="52" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_121" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;strokeColor=#78909C;fontFamily=Inter,Helvetica,Arial;fontSize=10;fontColor=#546E7A;strokeWidth=1.5;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="103" target="c_104">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_122" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;strokeColor=#78909C;fontFamily=Inter,Helvetica,Arial;fontSize=10;fontColor=#546E7A;strokeWidth=1.5;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="103" target="c_113">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_123" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;strokeColor=#78909C;fontFamily=Inter,Helvetica,Arial;fontSize=10;fontColor=#546E7A;strokeWidth=1.5;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="103" target="c_117">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_124" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;strokeColor=#78909C;fontFamily=Inter,Helvetica,Arial;fontSize=10;fontColor=#546E7A;strokeWidth=1.5;endArrow=none;endFill=1;dashed=1;dashPattern=8 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_104" target="c_110">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_125" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;orthogonalLoop=1;strokeColor=#78909C;fontFamily=Inter,Helvetica,Arial;fontSize=10;fontColor=#546E7A;strokeWidth=1.5;endArrow=none;endFill=1;dashed=1;dashPattern=8 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_113" target="c_115">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_126" value="&lt;b&gt;Not in git&lt;/b&gt;&lt;br&gt;.env, uv.lock (a local lock file can pin a private package index and break the Apps build), .venv, .databricks, e2e-chatbot-app-next (cloned at app start)." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fillColor=#FFFDE7;strokeColor=#FFB300;shadow=0;fontFamily=Inter,Helvetica,Arial;fontSize=10;fontColor=#455A64;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+      <mxGeometry x="670" y="451" width="300" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="n_127" value="&lt;b&gt;Deploy order&lt;/b&gt;&lt;br&gt;1. Create Genie agent from genie/space.json&lt;br&gt;2. outbreak-agent bundle&lt;br&gt;3. orchestrator bundle&lt;br&gt;4. UC grants for the orchestrator SP" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fillColor=#FFFDE7;strokeColor=#FFB300;shadow=0;fontFamily=Inter,Helvetica,Arial;fontSize=10;fontColor=#455A64;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;spacingRight=4;" vertex="1" parent="1">
+      <mxGeometry x="670" y="581" width="300" height="120" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,118 @@
+bundle:
+  name: ghsd_orchestrator
+
+# A local uv.lock can pin a private package index the Apps build cannot reach; keep it out of the app
+sync:
+  exclude:
+    - uv.lock
+
+variables:
+  genie_space_id:
+    description: Genie agent (space) the orchestrator queries for PEPFAR program results
+  warehouse_id:
+    description: SQL warehouse attached to the Genie agent (app SP gets CAN_USE)
+  experiment_id:
+    description: MLflow experiment for traces
+  outbreak_app_name:
+    description: Custom outbreak agent App (must start with agent-)
+    default: "agent-ghsd-outbreak"
+
+resources:
+  apps:
+    ghsd_orchestrator:
+      name: "agent-ghsd-orchestrator"
+      description: "Multi-agent orchestrator that queries other agents, Genie spaces, and serving endpoints"
+      source_code_path: ./
+      config:
+        command: ["uv", "run", "start-app"]
+        env:
+          - name: MLFLOW_TRACKING_URI
+            value: "databricks"
+          - name: MLFLOW_REGISTRY_URI
+            value: "databricks-uc"
+          - name: API_PROXY
+            value: "http://localhost:8000/invocations"
+          - name: CHAT_APP_PORT
+            value: "3000"
+          - name: CHAT_PROXY_TIMEOUT_SECONDS
+            value: "300"
+          - name: MLFLOW_EXPERIMENT_ID
+            value_from: "experiment"
+          - name: GENIE_SPACE_ID
+            value: "${var.genie_space_id}"
+          - name: OUTBREAK_APP_NAME
+            value: "${var.outbreak_app_name}"
+          # Web-grounding subagent. Stand-in = Databricks FMAPI GPT-5.4.
+          - name: WEB_GROUNDING_MODEL
+            value: "databricks-gpt-5-4"
+          # To switch to AWS Bedrock Mantle, replace the line above and uncomment:
+          # - name: WEB_GROUNDING_MODEL
+          #   value: "<mantle-model-id>"
+          # - name: WEB_GROUNDING_BASE_URL
+          #   value: "https://bedrock-mantle.us-east-1.api.aws/v1"
+          # - name: WEB_GROUNDING_EXTERNAL_ACCESS
+          #   value: "false"
+          # - name: WEB_GROUNDING_API_KEY
+          #   value_from: "mantle_api_key"
+
+      # Resources which this app has access to
+      resources:
+        - name: 'experiment'
+          experiment:
+            experiment_id: "${var.experiment_id}"
+            permission: 'CAN_MANAGE'
+
+        # NOTE: grants the app's service principal CAN_QUERY on the LLM endpoint so
+        # the deployed app (and UI-created apps via manifest.yaml) can call the model
+        # without a manual grant. If you change the model in agent_server/agent.py,
+        # update the name below to match.
+        - name: 'llm-endpoint'
+          serving_endpoint:
+            name: 'databricks-claude-sonnet-4-6'
+            permission: 'CAN_QUERY'
+
+        # TODO: Set your Genie space ID
+        - name: 'genie_space'
+          genie_space:
+            name: 'Genie Space'
+            space_id: '${var.genie_space_id}'
+            permission: 'CAN_RUN'
+
+
+        # Web-grounding stand-in model
+        - name: 'web-llm-endpoint'
+          serving_endpoint:
+            name: 'databricks-gpt-5-4'
+            permission: 'CAN_QUERY'
+
+        # For Mantle: Bedrock API key in a Databricks secret scope
+        # - name: 'mantle_api_key'
+        #   secret:
+        #     scope: '<scope>'
+        #     key: '<key>'
+        #     permission: 'READ'
+
+        # Genie runs SQL as the app SP, so it needs CAN_USE on the space's warehouse
+        - name: 'sql_warehouse'
+          sql_warehouse:
+            id: '${var.warehouse_id}'
+            permission: 'CAN_USE'
+
+        # TODO: Set the target app name to grant CAN_USE access.
+        # Requires CLI v0.298.0+ for native app-to-app bundle resource support.
+        - name: 'agent_app'
+          app:
+            name: '${var.outbreak_app_name}'
+            permission: 'CAN_USE'
+
+targets:
+  # Workspace comes from your CLI profile: databricks bundle deploy -t dev --profile <profile>
+  dev:
+    default: true
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}

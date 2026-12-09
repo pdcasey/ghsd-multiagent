@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+.databricks/
+__pycache__/
+*.pyc
+uv.lock
+node_modules/
+e2e-chatbot-app-next/
+temp-app-templates/
+.DS_Store
+results/

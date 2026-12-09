@@ -1,0 +1,108 @@
+title: "GHSD multi-agent options on AWS Commercial FedRAMP Moderate (us-east-1)" {
+  shape: text
+  near: top-center
+  style.font-size: 28
+  style.bold: true
+}
+
+direction: right
+
+opt1: "OPTION 1  ·  Keep Supervisor Agent (legacy, still supported)  ·  fine for POC" {
+  class: group
+  direction: down
+
+  users1: "GHSD users / API clients\n(AI Playground until a UI exists)" { shape: person; class: source }
+
+  sup: "Supervisor Agent\n(Agent Bricks, mas-* endpoint)\nInstructions + Examples drive routing" {
+    class: serve
+    icon: ${ICONS}/databricks/agent_bricks.svg
+  }
+
+  subs: "Subagents" {
+    class: group
+    direction: right
+    genie1: "Genie Agent\nMER / Malaria gold tables" {
+      class: compute
+      icon: ${ICONS}/databricks/genie.svg
+    }
+    custom1: "Custom agent (replaces KA)\nAPI-only agent server, no UI\nhosted on Databricks Apps (stateless)" {
+      class: compute
+      icon: ${ICONS}/databricks/apps.svg
+    }
+  }
+
+  ms1: "Alternative host for custom agent\nModel Serving agent endpoint\n(MLflow-logged, agent/v1/responses)\nlegacy label, still supported" {
+    class: compute
+    icon: ${ICONS}/databricks/model_serving.svg
+  }
+
+  uc1: "Unity Catalog\n(gold tables, end-user perms)" {
+    shape: cylinder
+    class: govern
+    icon: ${ICONS}/databricks/unity_catalog.svg
+  }
+
+  users1 -> sup: "Can Query"
+  sup -> subs.genie1: "user needs Genie Agent\n+ UC SELECT"
+  sup -> subs.custom1: "user needs CAN_USE\non the app"
+  subs.genie1 -> uc1
+  sup -> ms1: "OR: user needs CAN QUERY\n(no App needed)" { style.stroke-dash: 4 }
+}
+
+opt2: "OPTION 2  ·  Code orchestrator on Databricks Apps  ·  recommended for MVE ATO / production" {
+  class: group
+  direction: down
+
+  users2: "GHSD users / API clients\n(UI optional, later)" { shape: person; class: source }
+
+  orch: "Orchestrator agent server (API only, no UI yet)\nhosted on Databricks Apps\nmultiagent template, deployed as a DAB" {
+    class: serve
+    icon: ${ICONS}/databricks/apps.svg
+  }
+
+  llm: "Orchestrator LLM\nClaude via Unity AI Gateway\n(confirm model name exists on FRM)" {
+    class: govern
+    icon: ${ICONS}/databricks/unity_ai_gateway.svg
+  }
+
+  tools: "Subagents / tools" {
+    class: group
+    direction: right
+    gmcp: "Genie managed MCP\n/api/2.0/mcp/genie/{space_id}" {
+      shape: hexagon
+      class: compute
+      icon: ${ICONS}/databricks/genie.svg
+    }
+    custom2: "Custom agent (API only)\nhosted on Databricks Apps\nResponses API via apps/<name>" {
+      class: compute
+      icon: ${ICONS}/databricks/apps.svg
+    }
+    ep: "Optional: KA or agent endpoint\nserving_endpoint (agent/v1/responses)" {
+      class: compute
+      icon: ${ICONS}/databricks/model_serving.svg
+    }
+    web: "Web grounding tool\nUC function / MCP wrapping\nAWS Bedrock Mantle" {
+      class: source
+    }
+  }
+
+  uc2: "Unity Catalog\n(gold tables, functions, MCP services)" {
+    shape: cylinder
+    class: govern
+    icon: ${ICONS}/databricks/unity_catalog.svg
+  }
+
+  users2 -> orch: "CAN_USE"
+  orch -> llm
+  orch -> tools.gmcp: "CAN_RUN on space"
+  orch -> tools.custom2: "orchestrator SP CAN_USE\n(client ID UUID, granted post-deploy)" { class: accent }
+  orch -> tools.ep: "CAN_QUERY" { style.stroke-dash: 4 }
+  orch -> tools.web: "EXECUTE" { style.stroke-dash: 4 }
+  tools.gmcp -> uc2
+}
+
+caveats: "FRM CAVEATS (us-east-1)\n• Supervisor Agent: us-east-1 / us-west-2 only (GHSD is OK)\n• Built-in Supervisor web search: unavailable with Enhanced Security & Compliance\n• Default agentbricks server fails under CSP (no sessions or memory)\n• Apps = agent hosting compute, not a UI; Apps do not scale to zero\n• Model Serving host for the custom agent not yet confirmed on FRM\n• Template defaults may name models not on FRM: verify before deploy\n• Supervisor + custom Apps subagent not yet tested end to end on FRM" {
+  shape: text
+  near: bottom-center
+  style.font-size: 16
+}
